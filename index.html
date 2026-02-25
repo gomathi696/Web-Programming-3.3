@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<fieldset>
+	<form id="feedbackForm">
+        <h1>FEEDBACK FORM</h1>
+
+        <textarea rows="2" cols="50" id="x"
+        placeholder="Please enter your feedback."></textarea>
+
+        <br><br>
+
+        <div id="charCount">500 characters remaining</div>
+        <div id="errorMsg"></div>
+
+        <br>
+
+        <button type="submit">Submit</button>
+        <button type="button" id="clearBtn">Clear</button>
+
+    </form>
+</fieldset>
+
+<script>
+
+	/* =====================================
+	   1️⃣ DOM Access & Properties
+	===================================== */
+
+	// Using getElementById
+	let textarea1 = document.getElementById("x");
+
+	// Using querySelector
+	let textarea2 = document.querySelector("#x");
+
+	// Reading properties
+	console.log(textarea1.value);
+	console.log(textarea1.rows);
+	console.log(textarea1.cols);
+	console.log(textarea1.maxLength);
+	console.log(textarea1.placeholder);
+
+	// Updating properties
+	textarea1.rows = 4;
+	textarea1.cols = 60;
+	textarea1.maxLength = 500;
+	textarea1.placeholder = "Enter at least 20 characters (Max 500)";
+
+
+	/* =====================================
+	   2️⃣ Real-Time Character Counter
+	===================================== */
+
+	let counter = document.getElementById("charCount");
+
+	textarea1.addEventListener("input", function(){
+
+		let length = textarea1.value.length;
+		let remaining = textarea1.maxLength - length;
+
+		counter.textContent = remaining + " characters remaining";
+
+		// Color change
+		if(length <= 350){
+			counter.style.color = "green";
+		}
+		else if(length <= 450){
+			counter.style.color = "orange";
+		}
+		else{
+			counter.style.color = "red";
+		}
+
+		/* =====================================
+		   3️⃣ Auto Resize
+		===================================== */
+		textarea1.style.height = "auto";
+		textarea1.style.height = textarea1.scrollHeight + "px";
+
+	});
+
+
+	/* =====================================
+	   4️⃣ Validation on Submit
+	===================================== */
+
+	document.getElementById("feedbackForm")
+	.addEventListener("submit", function(event){
+
+		event.preventDefault();
+
+		let error = document.getElementById("errorMsg");
+		let text = textarea1.value.trim();
+
+		error.textContent = "";
+
+		if(text === ""){
+			error.textContent = "Feedback cannot be empty!";
+			return;
+		}
+
+		if(text.length < 20){
+			error.textContent = "Feedback must contain at least 20 characters!";
+			return;
+		}
+
+		if(!text.includes(" ")){
+			error.textContent = "Feedback must contain meaningful words.";
+			return;
+		}
+
+		alert("Feedback submitted successfully!");
+	});
+
+
+	/* =====================================
+	   5️⃣ Clear Button
+	===================================== */
+
+	document.getElementById("clearBtn")
+	.addEventListener("click", function(){
+
+		textarea1.value = "";
+		counter.textContent = "500 characters remaining";
+		counter.style.color = "green";
+		textarea1.style.height = "auto";
+		textarea1.focus();
+
+	});
+
+	
+</script>
+
+</body>
+</html>
